@@ -17,16 +17,17 @@ exclude = [
 
 [dependencies]
 encoding = "0.2"
-serde = { version = "1.0", optional = true, features = ["derive"] }
-
+serde = { version = "1", optional = true, features = ["derive"] }
 
 [dev-dependencies]
-magpie = "0.11"
-quickcheck = "1.0"
-quickcheck_macros = "1.0"
-paste = "1.0"
-serde_json = "1.0"
+magpie = "0.13"
+quickcheck = "1"
+quickcheck_macros = "1"
+serde_json = "1"
 
 [[example]]
 name = "serde"
 required-features = ["serde"]
+
+[profile.test]
+opt-level = 3

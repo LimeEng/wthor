@@ -20,7 +20,7 @@ Solitaire files are currently not supported.
 
 ```sh
 cargo add wthor
-# If serialization with Serde is desired, activate the serde feature flag.
+# Serde support is available through the serde feature flag.
 cargo add wthor -F serde
 ```
 

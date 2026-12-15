@@ -3,13 +3,16 @@ name: Fuzz
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   fuzz-targets:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.fuzz-targets.outputs.matrix }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install latest nightly
         uses: dtolnay/rust-toolchain@nightly
       - name: Install cargo-fuzz
@@ -32,7 +35,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJson(needs.fuzz-targets.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install latest nightly
         uses: dtolnay/rust-toolchain@nightly
       - name: Install cargo-fuzz

@@ -1,6 +1,10 @@
 /// Parses bytes into one of three representations.
 ///
 /// If a solitaire file is detected only the header will be returned.
+///
+/// # Errors
+///
+/// Returns an error if the bytes do not represent a valid WTHOR file.
 pub fn parse<W: WthorFile>(bytes: &[u8]) -> Result<W::Output, Error> {
     W::parse(bytes)
 }

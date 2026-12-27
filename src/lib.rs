@@ -21,10 +21,12 @@
 //! ```
 //!
 
+mod database;
 pub mod game_archive;
 mod header;
 pub mod records;
 mod wthor;
 
 pub use self::wthor::{Error, parse};
+pub use database::{Database, DatabaseError};
 pub use header::CreationDate;

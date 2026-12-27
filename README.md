@@ -24,6 +24,28 @@ cargo add wthor
 cargo add wthor -F serde
 ```
 
+## Reading related files
+
+Use `Database::parse` when several game archives share the same player and
+tournament lists. The archives retain their metadata and input order.
+
+```rust
+let players = std::fs::read("wthor-database/WTHOR.JOU").unwrap();
+let tournaments = std::fs::read("wthor-database/WTHOR.TRN").unwrap();
+let archives = ["1977", "1978"].map(|year| {
+    std::fs::read(format!("wthor-database/WTH_{year}.wtb")).unwrap()
+});
+let db = wthor::Database::parse(&players, &tournaments, archives).unwrap();
+for game in db.games() {
+    if let Some(name) = db.player(game.black_player_number) {
+        println!("{name} played black");
+    }
+}
+```
+
+`players()` and `tournaments()` expose the full name lists. A lookup with
+`player(number)` or `tournament(number)` returns `None` for a missing name.
+
 ## Examples
 
 Examples are [described here](/examples).
